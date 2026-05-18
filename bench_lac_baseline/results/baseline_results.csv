@@ -1,0 +1,7 @@
+Family,Level,q,pk_bytes,ct_bytes,sk_bytes,ss_bytes,build_status,kat_status,iterations,KG_kCycles,Enc_kCycles,Dec_kCycles,notes
+v3a,128,251,544,704,1056,16,pass,pass,1000,21.020,36.348,49.325,
+v3a,192,251,1056,1352,1568,32,pass,pass,1000,32.218,54.159,77.090,
+v3a,256,251,1056,1464,1824,32,pass,pass,1000,45.041,81.786,139.992,
+v3b,128,256,544,704,1056,16,pass,pass,1000,14.494,25.817,33.152,
+v3b,192,256,1056,1352,1568,32,pass,pass,1000,18.905,33.638,48.008,
+v3b,256,256,1056,1464,1824,32,pass,pass,1000,26.738,50.067,92.647,
