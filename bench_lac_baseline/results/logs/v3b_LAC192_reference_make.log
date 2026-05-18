@@ -1,0 +1,19 @@
+make: Entering directory '/workspace/LAC/bench_lac_baseline/results/build/v3b_LAC192_reference_ref'
+rm -f lac lac.exemak main.o test_correctness.o test_cpucycles.o test_speed.o ake.o ke.o kem.o encrypt.o ecc.o bch.o bin-lwe.o rand.o rng.o
+make: Leaving directory '/workspace/LAC/bench_lac_baseline/results/build/v3b_LAC192_reference_ref'
+make: Entering directory '/workspace/LAC/bench_lac_baseline/results/build/v3b_LAC192_reference_ref'
+gcc -c main.c -O3 -Wall -DNDEBUG
+gcc -c test_correctness.c -O3 -Wall -DNDEBUG
+gcc -c test_cpucycles.c -O3 -Wall -DNDEBUG
+gcc -c test_speed.c -O3 -Wall -DNDEBUG
+gcc -c ake.c -O3 -Wall -DNDEBUG
+gcc -c ke.c -O3 -Wall -DNDEBUG
+gcc -c kem.c -O3 -Wall -DNDEBUG
+gcc -c encrypt.c -O3 -Wall -DNDEBUG
+gcc -c ecc.c -O3 -Wall -DNDEBUG
+gcc -c bch.c -O3 -Wall -DNDEBUG
+gcc -c bin-lwe.c -O3 -Wall -DNDEBUG
+gcc -c rand.c -O3 -Wall -DNDEBUG
+gcc -c rng.c -O3 -Wall -DNDEBUG
+gcc -o lac main.o test_correctness.o test_cpucycles.o test_speed.o ake.o ke.o kem.o encrypt.o ecc.o bch.o bin-lwe.o rand.o rng.o  -lcrypto -lz
+make: Leaving directory '/workspace/LAC/bench_lac_baseline/results/build/v3b_LAC192_reference_ref'

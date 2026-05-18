@@ -1,0 +1,20 @@
+make: Entering directory '/workspace/LAC/bench_lac_baseline/results/build/v3a_LAC192_avx2_avx'
+rm -f lac lac.exemak main.o test_correctness.o test_cpucycles.o test_speed.o ake.o ke.o kem.o encrypt.o ecc.o bch.o bin-lwe.o rand.o rng.o aes256ctr.o
+make: Leaving directory '/workspace/LAC/bench_lac_baseline/results/build/v3a_LAC192_avx2_avx'
+make: Entering directory '/workspace/LAC/bench_lac_baseline/results/build/v3a_LAC192_avx2_avx'
+gcc -c main.c -O3 -Wall -mavx2 -maes -DNDEBUG
+gcc -c test_correctness.c -O3 -Wall -mavx2 -maes -DNDEBUG
+gcc -c test_cpucycles.c -O3 -Wall -mavx2 -maes -DNDEBUG
+gcc -c test_speed.c -O3 -Wall -mavx2 -maes -DNDEBUG
+gcc -c ake.c -O3 -Wall -mavx2 -maes -DNDEBUG
+gcc -c ke.c -O3 -Wall -mavx2 -maes -DNDEBUG
+gcc -c kem.c -O3 -Wall -mavx2 -maes -DNDEBUG
+gcc -c encrypt.c -O3 -Wall -mavx2 -maes -DNDEBUG
+gcc -c ecc.c -O3 -Wall -mavx2 -maes -DNDEBUG
+gcc -c bch.c -O3 -Wall -mavx2 -maes -DNDEBUG
+gcc -c bin-lwe.c -O3 -Wall -mavx2 -maes -DNDEBUG
+gcc -c rand.c -O3 -Wall -mavx2 -maes -DNDEBUG
+gcc -c rng.c -O3 -Wall -mavx2 -maes -DNDEBUG
+gcc -c aes256ctr.c -O3 -Wall -mavx2 -maes -DNDEBUG
+gcc -o lac main.o test_correctness.o test_cpucycles.o test_speed.o ake.o ke.o kem.o encrypt.o ecc.o bch.o bin-lwe.o rand.o rng.o aes256ctr.o  -lcrypto -lm
+make: Leaving directory '/workspace/LAC/bench_lac_baseline/results/build/v3a_LAC192_avx2_avx'

@@ -49,34 +49,100 @@ int main(void) {
     unsigned char ss_enc[CRYPTO_BYTES];
     unsigned char ss_dec[CRYPTO_BYTES];
 
+    /* Check the public KEM API before collecting cycle counts. */
+    if (crypto_kem_keypair(pk, sk) != 0) {
+        fprintf(stderr, "crypto_kem_keypair failed\n");
+        free(kg);
+        free(enc);
+        free(dec);
+        return 1;
+    }
+    if (crypto_kem_enc(ct, ss_enc, pk) != 0) {
+        fprintf(stderr, "crypto_kem_enc failed\n");
+        free(kg);
+        free(enc);
+        free(dec);
+        return 1;
+    }
+    if (crypto_kem_dec(ss_dec, ct, sk) != 0) {
+        fprintf(stderr, "crypto_kem_dec failed\n");
+        free(kg);
+        free(enc);
+        free(dec);
+        return 1;
+    }
+    if (memcmp(ss_enc, ss_dec, CRYPTO_BYTES) != 0) {
+        fprintf(stderr, "KEM shared-secret mismatch\n");
+        free(kg);
+        free(enc);
+        free(dec);
+        return 1;
+    }
+
     /* Warm up the KEM path before collecting cycle counts. */
     for (size_t i = 0; i < 16; i++) {
-        crypto_kem_keypair(pk, sk);
-        crypto_kem_enc(ct, ss_enc, pk);
-        crypto_kem_dec(ss_dec, ct, sk);
+        if (crypto_kem_keypair(pk, sk) != 0 ||
+            crypto_kem_enc(ct, ss_enc, pk) != 0 ||
+            crypto_kem_dec(ss_dec, ct, sk) != 0 ||
+            memcmp(ss_enc, ss_dec, CRYPTO_BYTES) != 0) {
+            fprintf(stderr, "KEM warm-up failed\n");
+            free(kg);
+            free(enc);
+            free(dec);
+            return 1;
+        }
     }
 
     uint64_t t0, t1;
     for (size_t i = 0; i < iterations; i++) {
         t0 = bench_cycles();
-        crypto_kem_keypair(pk, sk);
+        if (crypto_kem_keypair(pk, sk) != 0) {
+            fprintf(stderr, "crypto_kem_keypair failed during benchmark\n");
+            free(kg);
+            free(enc);
+            free(dec);
+            return 1;
+        }
         t1 = bench_cycles();
         kg[i] = t1 - t0;
     }
 
-    crypto_kem_keypair(pk, sk);
+    if (crypto_kem_keypair(pk, sk) != 0) {
+        fprintf(stderr, "crypto_kem_keypair failed before enc benchmark\n");
+        free(kg);
+        free(enc);
+        free(dec);
+        return 1;
+    }
     for (size_t i = 0; i < iterations; i++) {
         t0 = bench_cycles();
-        crypto_kem_enc(ct, ss_enc, pk);
+        if (crypto_kem_enc(ct, ss_enc, pk) != 0) {
+            fprintf(stderr, "crypto_kem_enc failed during benchmark\n");
+            free(kg);
+            free(enc);
+            free(dec);
+            return 1;
+        }
         t1 = bench_cycles();
         enc[i] = t1 - t0;
     }
 
-    crypto_kem_keypair(pk, sk);
-    crypto_kem_enc(ct, ss_enc, pk);
+    if (crypto_kem_keypair(pk, sk) != 0 || crypto_kem_enc(ct, ss_enc, pk) != 0) {
+        fprintf(stderr, "KEM setup failed before dec benchmark\n");
+        free(kg);
+        free(enc);
+        free(dec);
+        return 1;
+    }
     for (size_t i = 0; i < iterations; i++) {
         t0 = bench_cycles();
-        crypto_kem_dec(ss_dec, ct, sk);
+        if (crypto_kem_dec(ss_dec, ct, sk) != 0) {
+            fprintf(stderr, "crypto_kem_dec failed during benchmark\n");
+            free(kg);
+            free(enc);
+            free(dec);
+            return 1;
+        }
         t1 = bench_cycles();
         dec[i] = t1 - t0;
     }
