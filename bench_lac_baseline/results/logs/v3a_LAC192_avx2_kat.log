@@ -1,0 +1,16 @@
+============== test LAC192 ==============
+
+correctness test of pke:
+test 1 error block:0 error bit:0
+total error bit:0/2560000
+
+correctness test of kem_fo:
+test 1 error block:0
+
+correctness test of ke:
+test 1 error block:0
+
+correctness test of ake:
+test 1 error block:0
+
+============================================
